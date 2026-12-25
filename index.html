@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>扶養父母分配試算</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0fb;--card:#fff;--ink:#1f2147;--mute:#666a8f;--soft:#f4f5fd;--a:#4a55d9;--b:#0e8f84;--c:#a98452;--hero:#262a66;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12132a;--card:#1d1f3d;--ink:#ecedfb;--mute:#a3a6ca;--soft:#272a4f;--hero:#343992;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12132a;--card:#1d1f3d;--ink:#ecedfb;--mute:#a3a6ca;--soft:#272a4f;--hero:#343992;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+main{max-width:38rem;margin:auto;padding:1.5rem 1rem 3rem}
+h1{font-size:1.7rem;margin:0}h2{font-size:1.1rem;margin:2rem 0 .6rem}p{color:var(--mute);margin:.2rem 0 .9rem}
+.num,input{font-family:Outfit,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.card{background:var(--card);border-radius:18px;padding:.9rem}
+.card h3{margin:0 0 .3rem;display:flex;align-items:center;gap:.5rem;font-size:1rem}
+.dot{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;color:#fff;font-weight:700;background:var(--k)}
+label{display:block;font-size:.85rem;color:var(--mute);margin-top:.5rem}
+input{display:block;width:100%;font-size:1.25rem;border:2px solid transparent;border-radius:10px;background:var(--soft);color:var(--ink);padding:.3rem .6rem}
+input:focus{outline:0;border-color:var(--a)}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--c)}
+.link{background:none;color:var(--mute);text-decoration:underline;padding:.5rem 0;font-size:.85rem}
+.warn{background:#fff0c2;color:#6b4700;border-radius:12px;padding:.7rem .9rem;margin-top:.5rem;font-size:.9rem}
+.warn button{background:#6b4700;color:#fff;border-radius:8px;padding:.2rem .7rem}
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:1.3rem 1rem;text-align:center}
+.tag{display:inline-block;background:#ffd45c;color:#3a2b00;border-radius:99px;padding:.1rem .8rem;font-weight:700;font-size:.85rem}
+.hero .name{font-size:1.45rem;font-weight:700;margin-top:.5rem}
+.big{font-size:3rem;font-weight:700;line-height:1.2;color:#ffd45c}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.three div{background:var(--card);color:var(--ink);border-radius:14px;padding:.7rem .2rem}
+.three b{display:block;font-size:1.45rem}
+.move{background:#ffffff1f;border-radius:10px;padding:.4rem;margin-top:.4rem}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid transparent;border-radius:16px;padding:.8rem .9rem;margin-bottom:.6rem}
+.opt[aria-pressed=true]{border-color:var(--a)}
+.top{display:flex;justify-content:space-between;gap:.5rem;font-weight:700}
+.bar{display:flex;gap:3px;height:.7rem;margin:.5rem 0 .3rem}.bar i{border-radius:9px;background:var(--k)}
+.leg{display:flex;flex-wrap:wrap;gap:0 1rem;font-size:.85rem;color:var(--mute)}.leg b{color:var(--k)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);margin-top:.4rem;text-align:right;font-size:.8rem;color:var(--mute)}.cols b{display:block;font-size:1.15rem;color:var(--ink)}.cols>span:first-child{text-align:left}.cols>span:first-child b{color:var(--a)}
+.tax{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:.3rem;background:var(--card);border-radius:16px;padding:.9rem;text-align:right}
+.tax span:nth-child(4n){font-weight:700}.tax span:nth-child(4n+1){text-align:left;color:var(--mute)}
+.opt .tax{background:var(--soft);margin-top:.5rem;padding:.5rem;border-radius:10px;font-size:.85rem}
+.chk{color:#b9bbd6;font-size:.85rem;margin-top:.6rem}
+.btns{display:grid;grid-template-columns:1fr 2fr;gap:.7rem;margin-top:.8rem}.btns button{border-radius:14px;padding:.65rem;font-weight:700;background:var(--card);border:2px solid var(--a)}.btns #ok{background:var(--a);color:#fff}
+:root{--ta:#4a55d9;--tb:#0a7a70;--tc:#7b6038}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ta:#a3abff;--tb:#5fd6ca;--tc:#d9c29c}}
+:root[data-theme=dark]{--ta:#a3abff;--tb:#5fd6ca;--tc:#d9c29c}
+.cols>span:first-child b{color:var(--ink)}
+.cols>span:nth-child(2),.cols>span:nth-child(2) b,.tax span:nth-child(4n+2),.three div:nth-child(1){color:var(--ta)}
+.cols>span:nth-child(3),.cols>span:nth-child(3) b,.tax span:nth-child(4n+3),.three div:nth-child(2){color:var(--tb)}
+.cols>span:nth-child(4),.cols>span:nth-child(4) b,.three div:nth-child(3){color:var(--tc)}
+:root{--ba:#e2e5ff;--bb:#d7f2ee;--bc:#f5eee1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ba:#2e3370;--bb:#154843;--bc:#3d3427}}
+:root[data-theme=dark]{--ba:#2e3370;--bb:#154843;--bc:#3d3427}
+.cols>span:nth-child(n+2),.tax span:nth-child(4n+2),.tax span:nth-child(4n+3){padding:0 .35rem}
+.cols>span:nth-child(2),.tax span:nth-child(4n+2),.three div:nth-child(1),#in .card:nth-child(1){background:var(--ba)}
+.cols>span:nth-child(3),.tax span:nth-child(4n+3),.three div:nth-child(2),#in .card:nth-child(2){background:var(--bb)}
+.cols>span:nth-child(4),.three div:nth-child(3){background:var(--bc)}
+#in input{background:var(--card)}
+#hero[data-who="0"]{background:#333ca8}
+#hero[data-who="1"]{background:#0b665e}
+#hero[data-who="2"],#hero[data-who="3"]{background:linear-gradient(90deg,#333ca8 30%,#0b665e 70%)}
+.cols{grid-template-columns:repeat(3,1fr);gap:.4rem;text-align:center}
+.cols>span{border-radius:10px;padding:.3rem}
+.cols>span:first-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--hero);color:#fff;border-radius:14px;padding:.45rem 1rem;font-size:1rem;font-weight:700}
+.cols>span:first-child b{color:#ffd45c;font-size:1.9rem}
+.cols>span:first-child b::after{content:' 元';font-size:.85rem}
+.opt:first-child .cols>span:first-child{background:#ffd45c;color:#3a2b00}
+.opt:first-child .cols>span:first-child b{color:#3a2b00}
+#in input::placeholder{color:var(--mute);opacity:.65}
+dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);max-width:20rem;padding:1.2rem;text-align:center}dialog::backdrop{background:#0008}dialog button{background:var(--a);color:#fff;border-radius:12px;padding:.4rem 1.6rem}
+.btns #ok.off{background:var(--soft);border-color:var(--soft);color:var(--mute)}
+body{background:radial-gradient(circle at 10% 30%,#7b86ff40,transparent 40%),radial-gradient(circle at 95% 55%,#35c9b840,transparent 40%),radial-gradient(circle at 20% 85%,#d9b98a40,transparent 40%),var(--bg)}
+#hero,.opt{box-shadow:inset 0 3px 8px #ffffff80,inset 0 -8px 16px #ffffff2e,0 10px 22px #333ca82e;border:1px solid #ffffff80;backdrop-filter:blur(12px)}
+#hero{border-radius:32px}
+.opt{border-radius:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--card) 80%,transparent),color-mix(in srgb,var(--card) 45%,transparent))}
+.opt[aria-pressed=true]{border:2px solid var(--a)}
+#hero[data-who="0"]{background:linear-gradient(160deg,#5661e0d9,#333ca8e6)}
+#hero[data-who="1"]{background:linear-gradient(160deg,#12968ad9,#0b665ee6)}
+#hero[data-who="2"],#hero[data-who="3"]{background:linear-gradient(100deg,#4a55d9d9 25%,#0e8276d9 75%)}
+.three div,.move,.cols>span,.opt .tax{box-shadow:inset 0 2px 5px #ffffff73,inset 0 -3px 6px #ffffff26}
+.three div,.move{border-radius:18px}
+#hero{color:var(--ink)}
+#hero[data-who="0"]{background:linear-gradient(160deg,#7b86ff40,#7b86ff26)}
+#hero[data-who="1"]{background:linear-gradient(160deg,#35c9b845,#35c9b826)}
+#hero[data-who="2"],#hero[data-who="3"]{background:linear-gradient(100deg,#7b86ff40 25%,#35c9b840 75%)}
+#hero .big{color:var(--ink)}
+#hero .move{background:color-mix(in srgb,var(--card) 60%,transparent)}
+#hero .chk{color:var(--mute)}
+.opt .cols>span:first-child,.opt:first-child .cols>span:first-child{background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--ink)}
+.opt .cols>span:first-child b,.opt:first-child .cols>span:first-child b{color:var(--ink)}
+.opt:first-child .cols>span:first-child{background:#ffd45c59}
+#hero,.opt{box-shadow:inset 0 3px 8px #ffffff66,inset 0 -6px 14px #ffffff26,0 8px 20px #333ca81a}
+#hero[data-who="0"]{background:linear-gradient(160deg,#7b86ff66,#7b86ff40)}
+#hero[data-who="1"]{background:linear-gradient(160deg,#35c9b86b,#35c9b840)}
+#hero[data-who="2"],#hero[data-who="3"]{background:linear-gradient(100deg,#7b86ff66 25%,#35c9b866 75%)}
+.opt{background:linear-gradient(160deg,color-mix(in srgb,#7b86ff 20%,var(--card)),color-mix(in srgb,#7b86ff 9%,var(--card)))}
+.opt:first-child .cols>span:first-child{background:#ffd45c8c}
+</style>
+<main>
+<h1>報稅組合何種最省？</h1>
+<p>填入國稅局試算的應繳稅額（負數代表退稅），填完按「確認」。</p>
+<div class="two" id="in"></div>
+<div class="btns"><button id="clear">清除</button><button id="ok">確認</button></div>
+<p id="msg" role="alert"></p>
+
+<div id="res" hidden>
+<h2>結果</h2>
+<section class="hero" id="hero" aria-live="polite"></section>
+<h2>四種組合比一比</h2>
+<p>「全家省」越多越好，第 1 名最划算。點任一格，上面會顯示它的轉帳方式。</p>
+<div id="list"></div>
+<p style="margin-top:.8rem;font-size:.85rem">每種組合都把全家節稅金額三人平分。四捨五入可能差 1 元。</p>
+</div>
+<dialog id="dlg"><b>請先填完所有欄位</b><br><br><button type="button" id="dok">知道了</button></dialog>
+</main>
+<script>
+const D={h:['','','',''],t:['','','','']},L=['只有自己','＋父','＋母','＋父母'],KEY='taxsplit2025',N=['弘','廷','香'],K=['var(--a)','var(--b)','var(--c)'];
+const copy=()=>JSON.parse(JSON.stringify(D));
+let v=copy(),sel=null,has=false;
+try{localStorage.removeItem(KEY)}catch(e){}
+const $=id=>document.getElementById(id),f=n=>Math.round(n).toLocaleString('en-US');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+function inputs(){$('in').innerHTML=['h','t'].map((p,j)=>`<div class="card"><h3><span class="dot" style="--k:${K[j]}">${N[j]}</span>的稅額</h3>${L.map((l,i)=>`<label>${l}<input type="number" inputmode="numeric" data-p="${p}" data-i="${i}" value="${has?v[p][i]:''}" placeholder="${D[p][i]}"></label>`).join('')}</div>`).join('')}
+function plan(id,name,h,t){
+ const tax=[v.h[h],v.t[t]],S=[v.h[0]-tax[0],v.t[0]-tax[1]],total=S[0]+S[1],each=total/3;
+ const gain=[each,each,each],net=[v.h[0]-each,v.t[0]-each],moves=[];
+ let check='';
+ if(h==3||t==3){const c=h==3?0:1;moves.push(`${N[c]} 轉給 ${N[1-c]} ${f(each)} 元`,`${N[c]} 轉給 香 ${f(each)} 元`)}
+ else{
+  S.forEach((s,i)=>{if(s<each)moves.push(`${N[1-i]} 轉給 ${N[i]} ${f(each-s)} 元`,`${N[1-i]} 轉給 香 ${f(each)} 元`)});
+  if(!moves.length)S.forEach((s,i)=>moves.push(`${N[i]} 轉給 香 ${f(s-each)} 元`));
+  const d=(S[0]-S[1])/3;
+  check=S.map((s,i)=>`${N[i]}給香 ${f(s/3)}`).join('、')+(Math.round(d)?`、${N[d>0?0:1]}再給${N[d>0?1:0]} ${f(Math.abs(d))}`:'');
+ }
+ return{id,name,tax,total,gain,net,moves,check}
+}
+function render(){
+ const P=[plan(0,'弘＋父母',3,0),plan(1,'廷＋父母',0,3),plan(2,'弘＋父、廷＋母',1,2),plan(3,'弘＋母、廷＋父',2,1)].sort((a,b)=>b.total-a.total);
+ const p=P.find(x=>x.id===sel)||P[0],rank=P.indexOf(p),max=Math.max(P[0].total,1);
+ $('hero').dataset.who=p.id;$('hero').innerHTML=`<span class="tag">${rank?`第 ${rank+1} 名，比最省少 ${f(P[0].total-p.total)} 元`:'最省的方案'}</span><div class="name">${p.name}</div><div>全家共節稅</div><div class="big num">${f(p.total)}</div><div class="three">${p.gain.map((x,i)=>`<div><span class="dot" style="--k:${K[i]}">${N[i]}</span><b class="num">${f(x)}</b>分到</div>`).join('')}</div>${p.moves.map(m=>`<div class="move">${m}</div>`).join('')}${p.check?`<div class="chk">或是 ${p.check}</div>`:''}`;
+ $('list').innerHTML=P.map((q,j)=>`<button class="opt" data-id="${q.id}" aria-pressed="${q===p}"><span class="top"><span>第 ${j+1} 名　${q.name}</span></span><span class="cols">${[q.total,...q.gain].map((x,i)=>`<span>${['全家省','弘分到','廷分到','香分到'][i]}<b class="num">${f(x)}</b></span>`).join('')}</span><span class="tax num">${['稅額','弘','廷','總計','繳給國稅局',...q.tax.map(f),f(q.tax[0]+q.tax[1]),'含補貼負擔',...q.net.map(f),''].map(x=>`<span>${x}</span>`).join('')}</span></button>`).join('');
+}
+const fields=()=>[...$('in').querySelectorAll('input')];
+const stale=()=>{$('res').hidden=true;$('msg').textContent=''};
+const okState=()=>$('ok').classList.toggle('off',fields().some(x=>x.value===''));
+$('in').oninput=()=>{stale();okState()};
+$('ok').onclick=()=>{const a=fields(),miss=a.filter(x=>x.value==='');if(miss.length){$('res').hidden=true;$('dlg').showModal();return}has=true;a.forEach(x=>v[x.dataset.p][x.dataset.i]=Number(x.value));sel=null;save();render();$('msg').textContent='';$('res').hidden=false;$('res').scrollIntoView({behavior:'smooth'})};
+
+$('list').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;sel=+b.dataset.id;render();$('hero').scrollIntoView({block:'nearest'})};
+
+$('dok').onclick=()=>{$('dlg').close();const m=fields().find(x=>x.value==='');if(m)m.focus()};
+$('clear').onclick=()=>{fields().forEach(x=>x.value='');stale();okState()};
+inputs();okState();
+</script>
+</html>
